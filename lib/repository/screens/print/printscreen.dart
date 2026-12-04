@@ -1,3 +1,4 @@
+import 'package:blinkitclone/repository/widgets/addresswidgets.dart';
 import 'package:blinkitclone/repository/widgets/uihelper.dart';
 import 'package:flutter/material.dart';
 
@@ -51,22 +52,9 @@ class PrintScreen extends StatelessWidget {
                               fontfamily: "bold")
                         ],
                       ),
-                      Row(
-                        children: [
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          Uihelper.CustomText(
-                              text: "HOME ",
-                              color: const Color(0XFF000000),
-                              fontweight: FontWeight.bold,
-                              fontsize: 14),
-                          Uihelper.CustomText(
-                              text: "- Sujal Dave, Ratanada, Jodhpur (Raj)",
-                              color: const Color(0XFF000000),
-                              fontweight: FontWeight.bold,
-                              fontsize: 14)
-                        ],
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: AddressLine(color: const Color(0XFF000000)),
                       ),
                     ],
                   ),
