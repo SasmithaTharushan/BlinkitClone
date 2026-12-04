@@ -150,11 +150,15 @@ class CartScreen extends StatelessWidget {
                   children: [
                     const SizedBox(width: 20),
                     for (final product in bestsellers) ...[
-                      Stack(
-                        children: [
-                          Uihelper.CustomImage(img: product.image),
-                          Positioned(right: 2, bottom: 2, child: AddButton(product)),
-                        ],
+                      SizedBox(
+                        width: 96,
+                        height: 108,
+                        child: Stack(
+                          children: [
+                            Uihelper.CustomImage(img: product.image),
+                            Positioned(right: 2, bottom: 2, child: AddButton(product)),
+                          ],
+                        ),
                       ),
                       const SizedBox(width: 15),
                     ],
