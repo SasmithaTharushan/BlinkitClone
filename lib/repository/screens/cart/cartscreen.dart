@@ -53,9 +53,9 @@ class CartScreen extends StatelessWidget {
                           fontfamily: "bold")
                     ],
                   ),
-                  Align(
+                  const Align(
                     alignment: Alignment.centerLeft,
-                    child: AddressLine(color: const Color(0XFF000000)),
+                    child: AddressLine(color: Color(0XFF000000)),
                   ),
                 ],
               ),
