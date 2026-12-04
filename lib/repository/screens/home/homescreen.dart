@@ -1,3 +1,5 @@
+import 'package:blinkitclone/domain/cart/cart.dart';
+import 'package:blinkitclone/repository/widgets/cartwidgets.dart';
 import 'package:blinkitclone/repository/widgets/uihelper.dart';
 import 'package:flutter/material.dart';
 
@@ -8,11 +10,6 @@ class HomeScreen extends StatelessWidget {
     {"img": "image 51.png", "text": "Diwali \n Gifts"},
     {"img": "image 52.png", "text": "Appliances  \n & Gadgets"},
     {"img": "image 53.png", "text": "Home \n & Living"}
-  ];
-  final categroy = [
-    {"img": "image 54.png", "text": "Golden Glass\n Wooden Lid Candle (Oudh)"},
-    {"img": "image 57.png", "text": "Royal Gulab Jamun\n By Bikano"},
-    {"img": "image 63.png", "text": "Golden Glass\n Wooden Lid Candle (Oudh)"},
   ];
   final grocerykitchen = [
     {"img": "image 41.png", "text": "Vegetables & \nFruits"},
@@ -26,7 +23,8 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: Column(
+        body: SingleChildScrollView(
+            child: Column(
       children: [
         const SizedBox(
           height: 40,
@@ -104,6 +102,7 @@ class HomeScreen extends StatelessWidget {
             Positioned(
                 bottom: 30,
                 left: 20,
+                right: 20,
                 child: Uihelper.CustomTextField(controller: searchController))
           ],
         ),
@@ -170,8 +169,8 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
         ),
-        Expanded(
-          flex: 2,
+        SizedBox(
+          height: 220,
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: ListView.builder(
@@ -187,14 +186,21 @@ class HomeScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Uihelper.CustomImage(
-                            img: categroy[index]["img"].toString()),
+                        child: Stack(
+                          children: [
+                            Uihelper.CustomImage(img: festiveProducts[index].image),
+                            Positioned(
+                                right: 2,
+                                bottom: 2,
+                                child: AddButton(festiveProducts[index])),
+                          ],
+                        ),
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(left: 20),
                       child: Uihelper.CustomText(
-                          text: categroy[index]["text"].toString(),
+                          text: festiveProducts[index].name,
                           color: Colors.black,
                           fontweight: FontWeight.bold,
                           fontsize: 8),
@@ -224,7 +230,7 @@ class HomeScreen extends StatelessWidget {
                         children: [
                           Uihelper.CustomImage(img: "image 50 (1).png"),
                           Uihelper.CustomText(
-                              text: "79",
+                              text: "${festiveProducts[index].price}",
                               color: const Color(0XFF9C9C9C),
                               fontweight: FontWeight.bold,
                               fontsize: 15)
@@ -234,7 +240,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 );
               },
-              itemCount: categroy.length,
+              itemCount: festiveProducts.length,
               scrollDirection: Axis.horizontal,
             ),
           ),
@@ -255,8 +261,8 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(
           height: 10,
         ),
-        Expanded(
-          flex: 1,
+        SizedBox(
+          height: 140,
           child: Padding(
             padding: const EdgeInsets.only(left: 20),
             child: ListView.builder(
@@ -289,6 +295,6 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ],
-    ));
+    )));
   }
 }

@@ -1,5 +1,5 @@
 name: blinkitclone
-description: "A new Flutter project."
+description: "A Blinkit-style grocery app UI built in Flutter for learning."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -20,7 +20,7 @@ dev_dependencies:
   flutter_lints: ^4.0.0
 
 flutter:
-  uses-material-design: false
+  uses-material-design: true
 
   assets:
     - assets/images/

@@ -1,30 +1,39 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:blinkitclone/domain/cart/cart.dart';
+import 'package:blinkitclone/repository/screens/cart/cartscreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:blinkitclone/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUp(cart.clear);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('the cart counts quantities and totals', () {
+    final milk = bestsellers.first;
+    cart.add(milk);
+    cart.add(milk);
+    expect(cart.quantityOf(milk), 2);
+    expect(cart.total, milk.price * 2);
+    cart.remove(milk);
+    cart.remove(milk);
+    cart.remove(milk);
+    expect(cart.isEmpty, isTrue);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('adding a bestseller fills the cart, and ordering empties it', (tester) async {
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(MaterialApp(home: CartScreen()));
+    expect(find.text('Reordering will be easy'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('add-milk')));
     await tester.pump();
+    expect(find.text('Total: ₹33'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('Place order (demo)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Confirm'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reordering will be easy'), findsOneWidget);
   });
 }

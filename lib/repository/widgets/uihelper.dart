@@ -24,7 +24,7 @@ class Uihelper {
   static CustomTextField({required TextEditingController controller}) {
     return Container(
       height: 40,
-      width: 360,
+      width: double.infinity,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: Colors.white,
@@ -36,23 +36,6 @@ class Uihelper {
             prefixIcon: Image.asset("assets/images/search.png"),
             suffixIcon: Image.asset("assets/images/mic 1.png"),
             border: InputBorder.none),
-      ),
-    );
-  }
-
-  static CustomButton(VoidCallback callback) {
-    return Container(
-      height: 18,
-      width: 30,
-      decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: const Color(0XFF27AF34)),
-          borderRadius: BorderRadius.circular(4)),
-      child: const Center(
-        child: Text(
-          "Add",
-          style: TextStyle(fontSize: 8, color: Color(0XFF27AF34)),
-        ),
       ),
     );
   }

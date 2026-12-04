@@ -1,3 +1,5 @@
+import 'package:blinkitclone/domain/cart/cart.dart';
+import 'package:blinkitclone/repository/widgets/cartwidgets.dart';
 import 'package:blinkitclone/repository/widgets/uihelper.dart';
 import 'package:flutter/material.dart';
 
@@ -86,9 +88,17 @@ class CartScreen extends StatelessWidget {
             Positioned(
                 bottom: 30,
                 left: 20,
+                right: 20,
                 child: Uihelper.CustomTextField(controller: searchController))
           ],
         ),
+        Expanded(
+          child: ListenableBuilder(
+            listenable: cart,
+            builder: (context, _) => ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                if (cart.isEmpty) ...[
         const SizedBox(
           height: 20,
         ),
@@ -117,6 +127,9 @@ class CartScreen extends StatelessWidget {
         const SizedBox(
           height: 30,
         ),
+                ] else
+                  const CartSummary(),
+                const SizedBox(height: 20),
         Row(
           children: [
             const SizedBox(
@@ -133,45 +146,24 @@ class CartScreen extends StatelessWidget {
         const SizedBox(
           height: 10,
         ),
-        Row(
-          children: [
-            const SizedBox(
-              width: 20,
-            ),
-            Stack(
-              children: [
-                Uihelper.CustomImage(img: "milk.png"),
-                Padding(
-                  padding: const EdgeInsets.only(top: 95, left: 65),
-                  child: Uihelper.CustomButton(() {}),
+                Row(
+                  children: [
+                    const SizedBox(width: 20),
+                    for (final product in bestsellers) ...[
+                      Stack(
+                        children: [
+                          Uihelper.CustomImage(img: product.image),
+                          Positioned(right: 2, bottom: 2, child: AddButton(product)),
+                        ],
+                      ),
+                      const SizedBox(width: 15),
+                    ],
+                  ],
                 ),
+                const SizedBox(height: 20),
               ],
             ),
-            const SizedBox(
-              width: 15,
-            ),
-            Stack(
-              children: [
-                Uihelper.CustomImage(img: "potato.png"),
-                Padding(
-                  padding: const EdgeInsets.only(top: 95, left: 65),
-                  child: Uihelper.CustomButton(() {}),
-                ),
-              ],
-            ),
-            const SizedBox(
-              width: 15,
-            ),
-            Stack(
-              children: [
-                Uihelper.CustomImage(img: "tomato.png"),
-                Padding(
-                  padding: const EdgeInsets.only(top: 95, left: 65),
-                  child: Uihelper.CustomButton(() {}),
-                )
-              ],
-            )
-          ],
+          ),
         ),
       ],
     ));
